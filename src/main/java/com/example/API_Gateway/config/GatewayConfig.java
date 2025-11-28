@@ -2,7 +2,6 @@ package com.example.API_Gateway.config;
 
 import com.example.API_Gateway.filter.AuthenticationFilter;
 import com.example.API_Gateway.filter.AdminAuthorizationFilter;
-import com.example.API_Gateway.filter.AuthenticationFilter.Config;
 
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
@@ -31,12 +30,12 @@ public class GatewayConfig {
                         .uri("http://localhost:8081"))
 
                 .route("admin-service", r -> r.path("/api/v1/admin/users/**")
-                        .filters(f -> f.filter(authenticationFilter.apply(new Config()))
+                        .filters(f -> f.filter(authenticationFilter)
                                        .filter(adminAuthorizationFilter))
                         .uri("http://localhost:8081"))
 
                 .route("products-service", r -> r.path("/api/v1/products/**")
-                        .filters(f -> f.filter(authenticationFilter.apply(new Config())))
+                        .filters(f -> f.filter(authenticationFilter))
                         .uri("http://localhost:8082"))
 
                 .build();
